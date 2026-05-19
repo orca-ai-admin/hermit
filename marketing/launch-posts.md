@@ -18,15 +18,15 @@ So I wrote it into the system prompt AGAIN, in bold, with examples.
 It lasted maybe an hour this time. 🧵
 
 **Tweet 2:**
-After 2 months of this, I stopped asking nicely.
+After 3 months of this, I stopped asking nicely.
 
 I built shell scripts that COUNT recent messages and BLOCK the action before it happens. Prose rules → structural enforcement.
 
 The result:
 - 97% reduction in banned phrase violations
 - Message bursts: eliminated
-- 12 structured experiments, 0 reverts
-- 8 enforcement gates running in production
+- 15 structured experiments, 14 KEEP, 1 running
+- 11 enforcement gates running in production
 
 **Tweet 3:**
 I open-sourced the whole framework. It's called Hermit 🐚 (named after the crab — it outgrows its shell).
@@ -39,11 +39,11 @@ https://github.com/orca-ai-admin/hermit
 
 ## 2. Reddit Post (r/LocalLLaMA)
 
-**Title:** I ran an AI agent 24/7 for 2+ months. "Just write a good system prompt" doesn't work. Here's what does.
+**Title:** I ran an AI agent 24/7 for 3+ months. "Just write a good system prompt" doesn't work. Here's what does.
 
 **Body:**
 
-I've been running an autonomous AI agent in production — real tasks, real integrations, real consequences — continuously for over two months. Not a weekend experiment. A system that manages messages, monitors services, and operates independently around the clock.
+I've been running an autonomous AI agent in production — real tasks, real integrations, real consequences — continuously for over three months. Not a weekend experiment. A system that manages messages, monitors services, and operates independently around the clock.
 
 Here's what I learned: system prompts decay.
 
@@ -53,7 +53,7 @@ The problem isn't the instruction. It's the enforcement mechanism. Prose rules l
 
 **Red Gates: structural enforcement**
 
-Hermit uses what I call Red Gates — 8 enforcement checkpoints that use shell scripts, not natural language, to enforce behavior. Instead of "please don't send bursts," there's a script that counts messages sent in the last N seconds and blocks the action if it exceeds a threshold. The model can't "forget" the rule because the rule isn't in its context — it's in the infrastructure.
+Hermit uses what I call Red Gates — 11 enforcement checkpoints that use shell scripts, not natural language, to enforce behavior. Instead of "please don't send bursts," there's a script that counts messages sent in the last N seconds and blocks the action if it exceeds a threshold. The model can't "forget" the rule because the rule isn't in its context — it's in the infrastructure.
 
 Examples:
 - **Anti-Burst Gate**: counts recent messages, blocks rapid-fire sends
@@ -94,11 +94,11 @@ Curious what patterns others have found for keeping long-running agents on track
 
 Telling an LLM "don't send too many messages" works for about 20 minutes. A shell script that counts recent messages and blocks the action works forever.
 
-That's the core idea behind Hermit. I've been running an AI agent autonomously for 2+ months and kept hitting the same problem: behavioral rules written in the system prompt degrade as session context grows. The model complies at message 5 and violates at message 50. Rewriting the prompt doesn't fix it — the failure mode is structural, not instructional.
+That's the core idea behind Hermit. I've been running an AI agent autonomously for 3+ months and kept hitting the same problem: behavioral rules written in the system prompt degrade as session context grows. The model complies at message 5 and violates at message 50. Rewriting the prompt doesn't fix it — the failure mode is structural, not instructional.
 
-Hermit enforces behavior through shell scripts instead of prose. Eight "Red Gates" act as checkpoints — the agent literally cannot claim "I can't do that" without a script first inventorying every tool on the machine, cannot report a task "done" without a liveness check passing, cannot send messages without a burst-counter clearing the action.
+Hermit enforces behavior through shell scripts instead of prose. Eleven "Red Gates" act as checkpoints — the agent literally cannot claim "I can't do that" without a script first inventorying every tool on the machine, cannot report a task "done" without a liveness check passing, cannot send messages without a burst-counter clearing the action.
 
-It also includes a self-improvement loop: corrections get logged, categorized, and periodically turned into structured experiments. 12 experiments run so far, 0 reverted. One experiment alone reduced a specific behavioral violation by 97%.
+It also includes a self-improvement loop: corrections get logged, categorized, and periodically turned into structured experiments. 15 experiments run so far, 14 KEEP, 1 running. One experiment alone reduced a specific behavioral violation by 97%.
 
 The whole thing is markdown files and shell scripts. No runtime, no proprietary anything. Named after the hermit crab — it outgrows its shell.
 

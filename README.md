@@ -11,7 +11,7 @@ Named after the hermit crab: an organism that outgrows its shell and finds a big
 
 ---
 
-> This isn't a weekend project. Hermit was extracted from an AI system running **24/7 for 2+ months** — managing infrastructure, triaging messages, building apps, and improving itself through **12 structured experiments with zero reverts**. Every file here earned its place by solving a real failure.
+> This isn't a weekend project. Hermit was extracted from an AI system running **24/7 for 3+ months** — managing infrastructure, triaging messages, building apps, and improving itself through **15 structured experiments (14 KEEP, 1 running)**. Every file here earned its place by solving a real failure.
 
 ---
 
@@ -57,11 +57,11 @@ Numbers from the system Hermit was extracted from:
 
 | Metric | Value |
 |--------|-------|
-| Continuous operation | 2+ months |
-| Behavioral experiments | 12 run, 0 reverted |
+| Continuous operation | 3+ months |
+| Behavioral experiments | 15 run, 14 KEEP, 1 running |
 | Banned phrase violations | 12/day → 0.3/day (97% reduction) |
 | Message bursts | Regular → near-zero |
-| Red Gates | 8, each from a specific incident |
+| Red Gates | 11, each from a specific incident |
 | Memory consolidation | Running every few days since inception |
 | Heartbeats | 2-4x/day with productive background work |
 
@@ -101,6 +101,9 @@ Each one was born from a real production incident. Each has a script.
 | 6 | **Session Context** | `session-context-monitor.sh` | Quality rot in long sessions |
 | 7 | **Human Silence** | `human-interaction-check.sh` | Not noticing the human disappeared |
 | 8 | **Liveness** | `liveness-check.sh` | Config saved ≠ service running |
+| 9 | **Never Ask Permission** | *(behavioral)* | Permission-seeking phrases instead of action |
+| 10 | **Full Autonomy** | *(behavioral)* | Presenting menus instead of executing all steps |
+| 11 | **Self-Heal** | *(behavioral)* | Reporting errors instead of fixing them |
 
 Every gate follows the same pattern: **trigger condition → enforcement script → blocked action → incident history**.
 
@@ -162,7 +165,7 @@ Key insight: heartbeats should be **productive**, not just status checks.
 | Self-improvement | ✅ Experiment framework | ❌ Manual tuning | ❌ Manual tuning |
 | Proactive behavior | ✅ Heartbeats | ❌ Reactive only | ❌ Reactive only |
 | Framework-agnostic | ✅ Markdown + shell | N/A | ❌ Vendor-locked |
-| Production-tested | ✅ 2 months, 12 experiments | ⚠️ You tell us | ⚠️ Varies |
+| Production-tested | ✅ 3+ months, 15 experiments | ⚠️ You tell us | ⚠️ Varies |
 | Self-evolving | ✅ Agent updates own files | ❌ Static | ❌ Static |
 
 ---
@@ -308,7 +311,7 @@ The production agent behind Hermit runs on a Mac Mini M4 with 194 configured age
 
 **See [INTEGRATIONS.md](INTEGRATIONS.md) for the full stack breakdown** — every tool, service, skill, cron job, and data pipeline.
 
-You don't need all of it. But it shows what a real autonomous agent looks like after 2 months of production hardening.
+You don't need all of it. But it shows what a real autonomous agent looks like after 3+ months of production hardening.
 
 ---
 
